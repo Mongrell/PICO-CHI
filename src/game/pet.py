@@ -22,6 +22,12 @@ NORMAL = "normal"
 WILD = "wild"
 
 
+_SAVED = (
+    "stage", "form", "asleep", "sick", "mess", "egg_taps", "gentle", "rough",
+    "age_s", "_awake_s", "_starving_s", "_dirty_s", "_doses",
+)
+
+
 def choose_adult(gentle, rough):
     """Pick the adult form from how the pet was handled while growing up."""
     total = gentle + rough
@@ -78,6 +84,47 @@ class Pet:
     def scared(self):
         """True while a shaken egg ignores taps."""
         return self._scared_ms > 0
+
+    @property
+    def needs_attention(self):
+        """True when the alert icon and the LED should blink."""
+        if not self.alive:
+            return False
+        if self.sick or self.mess:
+            return True
+        return min(self.stats.values()) < config.ALERT_BELOW
+
+    # ---------- Saving ----------
+
+    def to_dict(self):
+        """Everything worth keeping, ready for JSON. Reactions are left out."""
+        data = {name: getattr(self, name) for name in _SAVED}
+        data["stats"] = dict(self.stats)
+        return data
+
+    @classmethod
+    def from_dict(cls, data):
+        """Rebuild a saved pet. Raises an error if the data makes no sense."""
+        pet = cls()
+        for name in _SAVED:
+            value = data[name]
+            if name in ("asleep", "sick"):
+                value = bool(value)
+            elif name not in ("stage", "form"):
+                value = int(value)
+                if value < 0:
+                    raise ValueError(name)
+            setattr(pet, name, value)
+        if pet.stage not in (EGG, BABY, CHILD, ADULT, DEAD):
+            raise ValueError("stage")
+        if pet.form not in (None, CALM, NORMAL, WILD):
+            raise ValueError("form")
+        if pet.stage == ADULT and pet.form is None:
+            raise ValueError("form")
+        for name in pet.stats:
+            pet.stats[name] = max(0, min(100, float(data["stats"][name])))
+        pet.mess = min(config.MAX_MESS, pet.mess)
+        return pet
 
     # ---------- Time ----------
 

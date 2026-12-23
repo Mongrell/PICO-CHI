@@ -48,17 +48,26 @@ when you make them.
 
 ```
 src/            uploaded to the Pico
-  main.py       starts the game
+  main.py       starts the game on the Pico: hardware in, picture out
+  check_hardware.py, measure_sensor.py   run by hand to test the wiring
   config.py     pins and tuning values
   hw/           screen, buttons, vibration sensor
   game/         pet, life stages, rules
-  ui/           screens, sprites, menu
+  ui/           app (game flow), screens, sprites, drawing
 tests/          run on the PC
 tools/          PC scripts, such as the PNG to sprite converter
 art/sprites/    source PNG files for the sprites
 docs/images/    wiring diagrams and approved v1 screen designs
+tools/pc/       stand-in for framebuf, never uploaded to the Pico
 docs/rules.md   the game rules
 ```
+
+## Running it
+
+- `python -m pytest` runs every test on the PC.
+- `python tools/preview.py` plays the game in a window (`--new`, `--fast`).
+- `python tools/simulate.py` plays a life in the terminal.
+- On the Pico, hold C at power-on to skip the game, or A for debug speed.
 
 ## Rules for the code
 
@@ -87,6 +96,9 @@ docs/rules.md   the game rules
   in `art/sprites/` and run `python tools/png_to_sprites.py`.
 - Draw through `src/ui/draw.py`. It and the sprites have been checked on a PC
   only, not yet in MicroPython on the Pico.
+- `hw/` was written before the hardware was connected. Its logic is tested on the
+  PC, but nothing in it is confirmed on the device yet.
+- The sensor limits in `config.py` are guesses until measured.
 - Not in v1: buzzer, vibration motor, battery, clock module.
 
 ## Vibration sensor

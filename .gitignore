@@ -1,3 +1,7 @@
 __pycache__/
 .pytest_cache/
 .venv/
+
+# Saved games from tools/preview.py
+preview_save.json
+preview_save.json.tmp

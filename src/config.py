@@ -84,6 +84,35 @@ SHAKE_COOLDOWN_MS = 10_000
 DIZZY_MS = 5_000
 EGG_SCARED_MS = 10_000
 
+# --- The pet asks for attention when a stat is below this ---
+ALERT_BELOW = 25
+
+# --- Mini-game: Don't Wake the Baby ---
+STILL_GAME_MS = 10_000
+STILL_GAME_GRACE_MS = 1_000  # ignore the button press that started the game
+
+# --- Screen and saving ---
+FRAME_MS = 500  # how long each animation frame is shown
+DRAW_EVERY_MS = 80  # at most about 12 redraws per second
+SCREEN_OFF_MS = 120_000  # blank the screen when nobody is playing
+SAVE_FILE = "save.json"
+SAVE_EVERY_MS = 300_000
+SAVE_AFTER_ACTION_MS = 3_000  # wait a moment, so quick actions share one save
+
+# --- Buttons ---
+BUTTON_DEBOUNCE_MS = 20
+BUTTON_LONG_MS = 800
+
+# --- Vibration sensor ---
+# TODO: these four are guesses. Replace them with measurements from
+# src/measure_sensor.py once the sensor is wired up.
+TAP_MIN_PULSES = 1
+SHAKE_MIN_PULSES = 40
+SHAKE_MIN_MS = 400
+SENSOR_QUIET_MS = 150  # this much silence ends a gesture
+# Not a guess: from docs/rules.md and CLAUDE.md.
+SENSOR_IGNORE_AFTER_BUTTON_MS = 150
+
 # --- Which adult it becomes ---
 MIN_HANDLING_EVENTS = 10
 CALM_GENTLE_PERCENT = 70
