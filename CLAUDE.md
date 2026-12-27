@@ -94,10 +94,8 @@ docs/rules.md   the game rules
 - The v1 look is approved: follow `docs/images/PICO-CHI_screens.png`.
 - `src/ui/sprites.py` is generated. Never edit it by hand: change the PNG files
   in `art/sprites/` and run `python tools/png_to_sprites.py`.
-- Draw through `src/ui/draw.py`. It and the sprites have been checked on a PC
-  only, not yet in MicroPython on the Pico.
-- `hw/` was written before the hardware was connected. Its logic is tested on the
-  PC, but nothing in it is confirmed on the device yet.
+- Draw through `src/ui/draw.py`. It and the sprites are confirmed on the Pico.
+- `hw/` is confirmed on the real device (27 December 2026).
 - The sensor limits in `config.py` were measured on 27 December 2026.
 - Not in v1: buzzer, vibration motor, battery, clock module.
 
