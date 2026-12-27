@@ -5,6 +5,7 @@ import time
 import types
 from pathlib import Path
 
+import config
 import framebuf
 import pytest
 
@@ -74,7 +75,7 @@ def test_the_game_starts_and_draws(pico):
 
 
 def test_holding_c_skips_the_game(pico):
-    pico.held.add(12)
+    pico.held.add(config.PIN_BUTTON_C)
     start()
     assert pico.shown == 0
 
@@ -86,7 +87,7 @@ def test_a_missing_screen_gives_a_hint(pico):
 
 
 def test_check_hardware_reports_the_screen_and_buttons(pico, capsys):
-    pico.held.add(10)
+    pico.held.add(config.PIN_BUTTON_A)
     with pytest.raises(Stop):
         start("check_hardware.py")
     printed = capsys.readouterr().out

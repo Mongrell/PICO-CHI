@@ -6,9 +6,9 @@ This file must not import anything, so the game can run on a PC.
 # --- Pins (GP numbers) ---
 PIN_SDA = 4
 PIN_SCL = 5
-PIN_BUTTON_A = 10
-PIN_BUTTON_B = 11
-PIN_BUTTON_C = 12
+PIN_BUTTON_A = 11
+PIN_BUTTON_B = 12
+PIN_BUTTON_C = 13
 PIN_VIBRATION = 16
 
 # --- Speed ---
@@ -104,9 +104,11 @@ BUTTON_DEBOUNCE_MS = 20
 BUTTON_LONG_MS = 800
 
 # --- Vibration sensor ---
-# TODO: these four are guesses. Replace them with measurements from
-# src/measure_sensor.py once the sensor is wired up.
-TAP_MIN_PULSES = 1
+# Measured on 27 December 2026 with src/measure_sensor.py. The sensor rests low.
+#   short movements   6 to 22 pulses, 34 to 147 ms
+#   long movements    154 and 185 pulses, 1605 and 1826 ms
+#   tiny bumps        1 to 3 pulses, up to 29 ms (ignored)
+TAP_MIN_PULSES = 4
 SHAKE_MIN_PULSES = 40
 SHAKE_MIN_MS = 400
 SENSOR_QUIET_MS = 150  # this much silence ends a gesture

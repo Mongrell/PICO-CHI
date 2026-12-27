@@ -21,10 +21,10 @@ when you make them.
 |---|---|---|
 | OLED SDA | GP4 | I2C0, 400 kHz, address usually 0x3C (confirm with a scan) |
 | OLED SCL | GP5 | I2C0 |
-| Button A (next) | GP10 | To GND, internal pull-up, pressed = 0 |
-| Button B (confirm) | GP11 | Same |
-| Button C (back) | GP12 | Same |
-| Vibration sensor out | GP16 | Idle level: TO BE MEASURED |
+| Button A (next) | GP11 | To GND, internal pull-up, pressed = 0 |
+| Button B (confirm) | GP12 | Same |
+| Button C (back) | GP13 | Same |
+| Vibration sensor out | GP16 | Rests low (0), pulses high when moved |
 | Onboard LED | "LED" | Attention light |
 
 - Power the OLED and the sensor from 3V3(OUT), never VBUS. Pico pins are not
@@ -98,7 +98,7 @@ docs/rules.md   the game rules
   only, not yet in MicroPython on the Pico.
 - `hw/` was written before the hardware was connected. Its logic is tested on the
   PC, but nothing in it is confirmed on the device yet.
-- The sensor limits in `config.py` are guesses until measured.
+- The sensor limits in `config.py` were measured on 27 December 2026.
 - Not in v1: buzzer, vibration motor, battery, clock module.
 
 ## Vibration sensor
